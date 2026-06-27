@@ -257,7 +257,6 @@ export class PixelAgentsViewProvider implements vscode.WebviewViewProvider {
           message.folderPath as string | undefined,
           message.bypassPermissions as boolean | undefined,
           undefined,
-          message.providerId as string | undefined,
         );
         // Register newly created agent(s) with the handler matching its provider
         for (const [id, agent] of this.store) {
