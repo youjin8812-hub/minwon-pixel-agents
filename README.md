@@ -1,211 +1,125 @@
-<h1 align="center">
-    <a href="https://github.com/pixel-agents-hq/pixel-agents/discussions">
-        <img src="webview-ui/public/banner.png" alt="Pixel Agents">
-    </a>
-</h1>
+<h1 align="center">민원 처리 픽셀 에이전트 (minwon-pixel-agents)</h1>
 
-<h2 align="center" style="padding-bottom: 20px;">
-  The game interface where AI agents build real things
-</h2>
+<h3 align="center">민원 답변 초안을 만드는 Multi-Agent 파이프라인을, 픽셀 아트 오피스에서 실시간으로 지켜보세요</h3>
 
-<div align="center" style="margin-top: 25px;">
+<div align="center" style="margin-top: 16px;">
 
-[![version](https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fpablodelucca%2F3cd28398fa4a2c0a636e1d51d41aee39%2Fraw%2Fversion.json)](https://github.com/pixel-agents-hq/pixel-agents/releases)
-[![marketplaces](https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fpablodelucca%2F3cd28398fa4a2c0a636e1d51d41aee39%2Fraw%2Finstalls.json)](https://marketplace.visualstudio.com/items?itemName=pablodelucca.pixel-agents)
-[![stars](https://img.shields.io/github/stars/pixel-agents-hq/pixel-agents?logo=github&color=0183ff&style=flat)](https://github.com/pixel-agents-hq/pixel-agents/stargazers)
-[![license](https://img.shields.io/github/license/pixel-agents-hq/pixel-agents?color=0183ff&style=flat)](https://github.com/pixel-agents-hq/pixel-agents/blob/main/LICENSE)
-[![good first issues](https://img.shields.io/github/issues/pixel-agents-hq/pixel-agents/good%20first%20issue?color=7057ff&label=good%20first%20issues)](https://github.com/pixel-agents-hq/pixel-agents/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
+[![license](https://img.shields.io/github/license/youjin8812-hub/minwon-pixel-agents?color=cc785c&style=flat)](https://github.com/youjin8812-hub/minwon-pixel-agents/blob/main/LICENSE)
+[![stars](https://img.shields.io/github/stars/youjin8812-hub/minwon-pixel-agents?logo=github&color=cc785c&style=flat)](https://github.com/youjin8812-hub/minwon-pixel-agents/stargazers)
 
 </div>
 
 <div align="center">
-<a href="https://marketplace.visualstudio.com/items?itemName=pablodelucca.pixel-agents">🛒 VS Code Marketplace</a> • <a href="https://github.com/pixel-agents-hq/pixel-agents/discussions">💬 Discussions</a> • <a href="https://github.com/pixel-agents-hq/pixel-agents/issues">🐛 Issues</a> • <a href="CONTRIBUTING.md">🤝 Contributing</a> • <a href="CHANGELOG.md">📋 Changelog</a>
+<a href="https://github.com/youjin8812-hub/minwon-pixel-agents/issues">🐛 Issues</a> • <a href="CONTRIBUTING.md">🤝 Contributing</a> • <a href="CHANGELOG.md">📋 Changelog</a>
 </div>
 
 <br/>
 
-Pixel Agents turns multi-agent AI systems into something you can actually see and manage. Each agent becomes a character in a pixel art office. They walk around, sit at their desk, and visually reflect what they are doing — typing when writing code, reading when searching files, waiting when it needs your attention.
+![민원 처리 픽셀 에이전트 화면](webview-ui/public/Screenshot_v1.1.jpg)
 
-It ships in **two flavors from the same source tree**:
+## 소개
 
-- **VS Code extension** — `pablodelucca.pixel-agents` on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=pablodelucca.pixel-agents) and [Open VSX](https://open-vsx.org/extension/pablodelucca/pixel-agents). Agents spawn into VS Code terminals; characters render in the panel area.
-- **Standalone CLI** — `npx pixel-agents` runs a local Fastify server and serves the office as a browser SPA. Useful in tmux workflows, remote sessions, or any environment without a desktop VS Code.
+**민원 처리 픽셀 에이전트**는 민원 답변 초안을 만드는 4단계 Multi-Agent 파이프라인(**분류 → 검색 → 작성 → 검수**)을, 각 단계를 담당하는 캐릭터가 살아 움직이는 픽셀 아트 오피스 화면으로 시각화하는 도구입니다.
 
-Internally, the architecture is fully agent-agnostic and platform-agnostic: a typed `HookProvider` interface defines the integration boundary so adding a new AI tool is a single subdirectory of code. Claude Code is the reference implementation today; Codex, Gemini, Cursor, and others are on the roadmap.
+CSV/XLS/XLSX로 민원 데이터를 업로드하면, 4명의 에이전트가 각자의 책상에 앉아 단계가 진행되는 동안 타이핑/읽기 애니메이션을 보여주고, 머리 위 말풍선과 화면 밖 진행 카드에 실시간 상태("대기중" → "진행중" → "완료")가 동시에 표시됩니다.
 
-![Pixel Agents screenshot](webview-ui/public/Screenshot.jpg)
+이 프로젝트는 [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents)(AI 코딩 에이전트를 픽셀 아트 캐릭터로 시각화하는 오픈소스 VS Code 확장)를 fork하여, 그 렌더링·캐릭터 엔진 위에 민원 처리 워크플로 기능을 새로 얹은 프로젝트입니다. 원본 프로젝트의 라이선스(MIT)와 저작권 표기는 그대로 유지합니다.
 
-## Features
+## 주요 기능
 
-- **One agent, one character** — every Claude Code terminal gets its own animated character
-- **Live activity tracking** — characters animate based on what the agent is actually doing (writing, reading, running commands)
-- **Office layout editor** — design your office with floors, walls, and furniture using a built-in editor
-- **Speech bubbles** — visual indicators when an agent is waiting for input or needs permission
-- **Sound notifications** — optional chime when an agent finishes its turn
-- **Sub-agent visualization** — Task tool sub-agents spawn as separate characters linked to their parent
-- **Persistent layouts** — your office design is saved and shared across VS Code windows
-- **External asset directories** — load custom or third-party furniture packs from any folder on your machine
-- **Diverse characters** — 6 diverse characters. These are based on the amazing work of [JIK-A-4, Metro City](https://jik-a-4.itch.io/metrocity-free-topdown-character-pack).
+- **민원 파일 업로드** — CSV/XLS/XLSX에서 신청번호, 제목, 본문 컬럼을 자동 추정
+- **Multi-Agent 파이프라인** — 분류 → 근거 검색(법령/과거 사례) → 답변 초안 작성 → 검수, 순차/병렬 워크플로 지원
+- **실시간 캐릭터 애니메이션** — 단계가 실행 중이면 담당 캐릭터가 타이핑/읽기 동작을 수행하고, 끝나면 다시 Idle 상태로 복귀
+- **말풍선 + 진행 카드 동기화** — 캐릭터 머리 위 말풍선과 캔버스 밖 카드가 같은 상태를 같은 타이밍에 표시
+- **Mock 모드 / OpenRouter API 모드** — API 키 없이도 샘플 민원으로 흐름을 테스트할 수 있고, 실제 LLM 호출도 지원
+- **실시간 진행 로그 + 최종 답변 초안 확인/수정**
 
-<p align="center">
-  <img src="webview-ui/public/characters.png" alt="Pixel Agents characters" width="320" height="72" style="image-rendering: pixelated;">
-</p>
+## 실행 방법
 
-## Requirements
-
-- VS Code 1.105.0 or later
-- [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code) installed and configured
-- **Platform**: Windows, Linux, and macOS are supported
-
-## Getting Started
-
-If you just want to use Pixel Agents, the easiest way is to download the [VS Code extension](https://marketplace.visualstudio.com/items?itemName=pablodelucca.pixel-agents). If you want to play with the code, develop, or contribute, then:
-
-### Install from source
+### 1. 설치
 
 ```bash
-git clone https://github.com/pixel-agents-hq/pixel-agents.git
-cd pixel-agents
-npm install      # npm workspaces installs root + server + webview-ui in one shot
+git clone https://github.com/youjin8812-hub/minwon-pixel-agents.git
+cd minwon-pixel-agents
+npm install      # npm workspaces가 root + server + webview-ui를 한 번에 설치
 npm run build
 ```
 
-Then press **F5** in VS Code to launch the Extension Development Host.
+### 2. Standalone 서버로 실행 (추천)
 
-To try the **standalone CLI** locally:
-
-```bash
-node dist/cli.js                 # or npx pixel-agents [--port 3100] after publish
-```
-
-It starts the Fastify server, opens the webview SPA at `http://localhost:3100`, and (in the same `~/.pixel-agents/` namespace) shares your hooks and layout with the VS Code extension if both are running.
-
-### Browser Preview & Hosted Reports
-
-The browser-preview version of the webview can be built and staged for Vercel separately from the VS Code extension build.
+VS Code 없이 브라우저에서 바로 확인하는 방법입니다.
 
 ```bash
-npm run test
-npm run e2e
-npm run e2e -- --attach-videos-on-success
-npm run vercel:prepare
+node dist/cli.js --port 3100
 ```
 
-Run `npm run test:report` separately when you want the combined Allure report locally without preparing the full Vercel output.
+`http://localhost:3100`에서 민원 처리 대시보드가 바로 뜹니다. 서버가 PNG 에셋을 직접 디코딩해서 WebSocket으로 보내주기 때문에, 캐릭터 애니메이션까지 전부 정상 동작합니다.
 
-The staged Vercel output serves the standalone webview at `/webview/` and the Linux Allure report at `/reports/allure/`, combining the `e2e`, `server`, and `webview` suites. The GitHub Actions deploy job expects `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID` secrets.
+### 3. 웹뷰만 따로 개발 모드로 실행
 
-### Usage
+UI만 빠르게 수정/확인하고 싶을 때 사용합니다 (Vite dev server, 브라우저 목업 데이터 사용 — 일부 에셋 로딩이 standalone 서버보다 느리거나 불완전할 수 있습니다).
 
-1. Open the **Pixel Agents** panel (it appears in the bottom panel area alongside your terminal)
-2. Click **+ Agent** to spawn a new Claude Code terminal and its character. Right-click for the option to launch with `--dangerously-skip-permissions` (bypasses all tool approval prompts)
-3. Start coding with Claude — watch the character react in real time
-4. Click a character to select it, then click a seat to reassign it
-5. Click **Layout** to open the office editor and customize your space
+```bash
+cd webview-ui
+npm run dev
+```
 
-## Layout Editor
+### 4. VS Code 확장으로 실행
 
-The built-in editor lets you design your office:
+이 저장소는 VS Code 확장 형태로도 그대로 동작합니다. `npm run build` 후 VS Code에서 **F5**를 눌러 Extension Development Host를 띄우면 됩니다.
 
-- **Floor** — Full HSB color control
-- **Walls** — Auto-tiling walls with color customization
-- **Tools** — Select, paint, erase, place, eyedropper, pick
-- **Undo/Redo** — 50 levels with Ctrl+Z / Ctrl+Y
-- **Export/Import** — Share layouts as JSON files via the Settings modal
+## 환경 변수 설정
 
-The grid is expandable up to 64×64 tiles. Click the ghost border outside the current grid to grow it.
+이 프로젝트는 서버에 저장되는 비밀 키가 없습니다.
 
-### Office Assets
+- **루트 `.env`** (선택) — 후크 이벤트 디버그 로깅 등 개발용 설정. `.env.example`을 복사해서 사용하세요.
 
-All office assets (furniture, floors, walls) are now **fully open-source** and included in this repository under `webview-ui/public/assets/`. No external purchases or imports are needed — everything works out of the box.
+  ```bash
+  cp .env.example .env
+  ```
 
-Each furniture item lives in its own folder under `assets/furniture/` with a `manifest.json` that declares its sprites, rotation groups, state groups (on/off), and animation frames. Floor tiles are individual PNGs in `assets/floors/`, and wall tile sets are in `assets/walls/`. This modular structure makes it easy to add, remove, or modify assets without touching any code.
+- **OpenRouter API Key** — 민원 처리 대시보드의 "OpenRouter API 환경설정" 패널에서 브라우저에 직접 입력합니다. 이 키는 **브라우저 메모리에서만 사용되고 서버나 디스크에 저장되지 않습니다**. 키 없이도 샘플 민원으로 Mock 흐름을 확인할 수 있습니다.
 
-To add a new furniture item, create a folder in `webview-ui/public/assets/furniture/` with your PNG sprite(s) and a `manifest.json`, then rebuild. The asset manager (`scripts/asset-manager.html`) provides a visual editor for creating and editing manifests.
+## 배포
 
-To use furniture from an external directory, open Settings → **Add Asset Directory**. See [docs/external-assets.md](docs/external-assets.md) for the full manifest format and how to use third-party asset packs.
+### Vercel (정적 호스팅)
 
-Characters are based on the amazing work of [JIK-A-4, Metro City](https://jik-a-4.itch.io/metrocity-free-topdown-character-pack).
+웹뷰는 정적 SPA로 빌드되므로 Vercel에 바로 올릴 수 있습니다.
 
-## How It Works
+```bash
+npm run build:webview     # webview-ui/dist 생성
+```
 
-Pixel Agents has two parallel detection paths:
+1. [vercel.com](https://vercel.com)에서 이 GitHub 저장소를 Import
+2. Root Directory: `webview-ui`
+3. Build Command: `npm run build`, Output Directory: `dist`
 
-- **Hooks mode** (preferred) — Claude Code's official Hooks API POSTs events (`SessionStart`, `PreToolUse`, `Notification`, `Stop`, etc.) to a local Fastify server (`POST /api/hooks/:providerId`). Instant, reliable. Server discovery via `~/.pixel-agents/server.json`.
-- **Heuristic mode** (fallback) — Polls JSONL transcript files at `~/.claude/projects/<project-hash>/<session-id>.jsonl`. Used when hooks aren't installed.
+`vercel.json`은 모노레포 루트 설정이며, 자동 배포(`git.deploymentEnabled`)는 기본적으로 꺼져 있습니다. Vercel 대시보드에서 프로젝트를 연결한 뒤 직접 배포를 트리거하세요.
 
-A single `HookProvider.normalizeHookEvent(raw)` translates each CLI's hook payload into a canonical `AgentEvent`. The shared `AgentRuntime` dispatches on `AgentEvent.kind`, mutates `AgentStateStore`, and the broadcast layer translates state events into typed `ServerMessage` over the active transport.
+### Standalone 서버 (Node 호스팅)
 
-The webview runs a lightweight game loop with canvas rendering, BFS pathfinding, and a character state machine (idle → walk → type/read). Everything is pixel-perfect at integer zoom levels. Game state lives in an imperative `OfficeState` class outside React; React components read from it during render but don't own the state.
+```bash
+npm run package        # dist/cli.js, dist/webview, dist/assets 생성
+node dist/cli.js --port 3100 --host 0.0.0.0
+```
 
-No modifications to Claude Code are needed — Pixel Agents is purely observational.
+## 아키텍처
 
-## Tech Stack
+```
+core/          프로토콜 + 인터페이스 정의 (AsyncAPI 3.0 계약)
+server/        Fastify 서버 — 에이전트 런타임, 후크 처리, 표준 CLI(npx)
+adapters/vscode/  VS Code 확장 전용 어댑터
+webview-ui/    React 19 + Canvas 렌더러 + 민원 처리 대시보드 (src/complaints/)
+```
 
-Four-package monorepo, npm workspaces:
+민원 처리 기능은 `webview-ui/src/complaints/`와 `server/src/complaints/`에 격리되어 있으며, 기존 Pixel Agents 오피스 렌더링 엔진(`webview-ui/src/office/`)을 그대로 재사용합니다.
 
-- **`core/`** — TypeScript-only protocol + interfaces (AsyncAPI 3.0 contract, `HookProvider`, `MessageTransport`, `StateAdapter`). Zero runtime side effects.
-- **`server/`** — Fastify v5 (HTTP + WebSocket), Vitest. Owns `AgentRuntime`, `AgentStateStore`, `SessionRouter`, `DismissalTracker`, file watching, transcript parsing, providers. Ships the `npx pixel-agents` CLI.
-- **`adapters/vscode/`** — VS Code Extension API. Composes `core/` + `server/` for the desktop surface.
-- **`webview-ui/`** — React 19, Vite, Canvas 2D. Transport-agnostic (`PostMessageTransport` in VS Code, `WebSocketTransport` in the browser).
+## 기여하기
 
-Builds: esbuild (extension + CLI + hook scripts), Vite (webview SPA). Tests: Vitest (server + webview unit), Playwright (e2e against real VS Code + standalone Fastify).
+[CONTRIBUTING.md](CONTRIBUTING.md)를 참고해 주세요. 참여 전 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)를 읽어주시기 바랍니다.
 
-## Known Limitations
+## 라이선스 및 원본 프로젝트
 
-- **Agent-terminal sync** — the way agents are connected to Claude Code terminal instances is not super robust and sometimes desyncs, especially when terminals are rapidly opened/closed or restored across sessions.
-- **Heuristic-based status detection** — Claude Code's JSONL transcript format does not provide clear signals for when an agent is waiting for user input or when it has finished its turn. The current detection is based on heuristics (idle timers, turn-duration events) and often misfires — agents may briefly show the wrong status or miss transitions.
-- **Linux/macOS tip** — if you launch VS Code without a folder open (e.g. bare `code` command), agents will start in your home directory. This is fully supported; just be aware your Claude sessions will be tracked under `~/.claude/projects/` using your home directory as the project root.
+이 프로젝트는 [MIT License](LICENSE)를 따릅니다.
 
-## Troubleshooting
-
-If your agent appears stuck on idle or doesn't spawn:
-
-1. **Debug View** — In the Pixel Agents panel, click the gear icon (Settings), then toggle **Debug View**. This shows connection diagnostics per agent: JSONL file status, lines parsed, last data timestamp, and file path. If you see "JSONL not found", the extension can't locate the session file.
-2. **Debug Console** — If you're running from source (Extension Development Host via F5), open VS Code's **View > Debug Console**. Search for `[Pixel Agents]` to see detailed logs: project directory resolution, JSONL polling status, path encoding mismatches, and unrecognized JSONL record types.
-
-## Where This Is Going
-
-The long-term vision is an interface where managing AI agents feels like playing the Sims, but the results are real things built.
-
-- **Agents as characters** you can see, assign, monitor, and redirect, each with visible roles (designer, coder, writer, reviewer), stats, context usage, and tools.
-- **Desks as directories** — drag an agent to a desk to assign it to a project or working directory.
-- **An office as a project** — with a Kanban board on the wall where idle agents can pick up tasks autonomously.
-- **Deep inspection** — click any agent to see its model, branch, system prompt, and full work history. Interrupt it, chat with it, or redirect it.
-- **Token health bars** — rate limits and context windows visualized as in-game stats.
-- **Fully customizable** — upload your own character sprites, themes, and office assets. Eventually maybe even move beyond pixel art into 3D or VR.
-
-For this to work, the architecture needs to be modular at every level:
-
-- **Platform-agnostic**: VS Code extension today, Electron app, web app, or any other host environment tomorrow.
-- **Agent-agnostic**: Claude Code today, but built to support Codex, OpenCode, Gemini, Cursor, Copilot, and others through composable adapters.
-- **Theme-agnostic**: community-created assets, skins, and themes from any contributor.
-
-We're actively working on the core module and adapter architecture that makes this possible. If you're interested to talk about this further, please visit our [Discussions Section](https://github.com/pixel-agents-hq/pixel-agents/discussions).
-
-## Community & Contributing
-
-Use **[Issues](https://github.com/pixel-agents-hq/pixel-agents/issues)** to report bugs or request features. Join **[Discussions](https://github.com/pixel-agents-hq/pixel-agents/discussions)** for questions and conversations.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for instructions on how to contribute.
-
-Please read our [Code of Conduct](CODE_OF_CONDUCT.md) before participating.
-
-## Supporting the Project
-
-If you find Pixel Agents useful, consider supporting its development:
-
-<a href="https://github.com/sponsors/pablodelucca">
-  <img src="https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=github" alt="GitHub Sponsors">
-</a>
-<a href="https://ko-fi.com/pablodelucca">
-  <img src="https://img.shields.io/badge/Support-Ko--fi-ff5e5b?logo=ko-fi" alt="Ko-fi">
-</a>
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=pixel-agents-hq/pixel-agents&type=Date)](https://www.star-history.com/?repos=pixel-agents-hq%2Fpixel-agents&type=date&legend=bottom-right)
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
+[Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents) (Copyright © 2026 Pablo De Lucca)를 fork했습니다. 원본 프로젝트의 전체 커밋 이력은 upstream 저장소에서 확인할 수 있습니다.

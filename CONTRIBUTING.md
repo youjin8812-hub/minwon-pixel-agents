@@ -1,8 +1,8 @@
-# Contributing to Pixel Agents
+# Contributing to minwon-pixel-agents
 
-Thanks for your interest in contributing to Pixel Agents! All contributions are welcome — features, bug fixes, documentation improvements, refactors, and more.
+Thanks for your interest in contributing to minwon-pixel-agents! All contributions are welcome — features, bug fixes, documentation improvements, refactors, and more.
 
-This project is licensed under the [MIT License](LICENSE), so your contributions will be too. No CLA or DCO is required.
+This project is licensed under the [MIT License](LICENSE), so your contributions will be too. No CLA or DCO is required. This project is forked from [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents); see [README.md](README.md#라이선스-및-원본-프로젝트) for attribution.
 
 ## Getting Started
 
@@ -14,8 +14,8 @@ This project is licensed under the [MIT License](LICENSE), so your contributions
 ### Setup
 
 ```bash
-git clone https://github.com/pixel-agents-hq/pixel-agents.git
-cd pixel-agents
+git clone https://github.com/youjin8812-hub/minwon-pixel-agents.git
+cd minwon-pixel-agents
 npm install
 npm run build
 ```
@@ -242,11 +242,11 @@ The auto-generated test inventory in `e2e/README.md` groups tests by `@area:` ta
 
 ## Reporting Bugs
 
-[Open a bug report](https://github.com/pixel-agents-hq/pixel-agents/issues/new?template=bug_report.yml) — the form will guide you through providing the details we need.
+[Open a bug report](https://github.com/youjin8812-hub/minwon-pixel-agents/issues/new?template=bug_report.yml) — the form will guide you through providing the details we need.
 
 ## Feature Requests
 
-Have an idea? [Open a feature request](https://github.com/pixel-agents-hq/pixel-agents/issues/new?template=feature_request.yml) — the form will guide you through describing the problem and your proposed solution. You can also browse and join ongoing conversations in [Discussions](https://github.com/pixel-agents-hq/pixel-agents/discussions).
+Have an idea? [Open a feature request](https://github.com/youjin8812-hub/minwon-pixel-agents/issues/new?template=feature_request.yml) — the form will guide you through describing the problem and your proposed solution. You can also browse and join ongoing conversations in [Discussions](https://github.com/youjin8812-hub/minwon-pixel-agents/discussions).
 
 ## Security Issues
 
