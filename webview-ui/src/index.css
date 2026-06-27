@@ -1,0 +1,205 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'FS Pixel Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/FSPixelSansUnicode-Regular.ttf') format('truetype');
+}
+
+:root {
+  /* Core palette */
+  --color-bg: #f5f7fb;
+  --color-bg-dark: #ffffff;
+  --color-bg-thumb: #e7ecf3;
+  --color-border: #d8e0ec;
+  --color-accent: #165dff;
+  --color-accent-bright: #0047d9;
+
+  /* Text */
+  --color-text: #111827;
+  --color-text-muted: #334155;
+
+  /* Buttons */
+  --color-btn-bg: #e8edf5;
+  --color-btn-hover: #d8e0ec;
+  --color-active-bg: #dbe7ff;
+
+  /* Semantic */
+  --color-reset-text: #7f1d1d;
+  --color-danger: #d14249;
+  --color-warning: #ff8d14;
+
+  /* Status */
+  --color-status-permission: #cca700;
+  --color-status-active: #3794ff;
+  --color-status-success: #15803d;
+  --color-status-error: var(--color-danger);
+
+  /* Shadow */
+  --shadow-pixel: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  /* Non-utility values */
+  --vignette: radial-gradient(ellipse at center, transparent 68%, rgba(15, 23, 42, 0.08) 100%);
+  --btn-disabled-opacity: 0.35;
+}
+
+@theme inline {
+  /* 1px base so Tailwind spacing maps directly to pixels (pixel-art project) */
+  --spacing: 1px;
+
+  --font-pixel: 'FS Pixel Sans', sans-serif;
+
+  /* Text sizes (pixel-art scale, base = 22px) */
+  --text-*: initial;
+  --text-2xs: 16px;
+  --text-xs: 18px;
+  --text-sm: 20px;
+  --text-base: 22px;
+  --text-lg: 26px;
+  --text-xl: 30px;
+  --text-2xl: 36px;
+  --text-3xl: 44px;
+  --text-4xl: 52px;
+  --text-5xl: 64px;
+
+  /* Colors — reference :root vars so VS Code shows swatches */
+  --color-bg: var(--color-bg);
+  --color-bg-dark: var(--color-bg-dark);
+  --color-bg-thumb: var(--color-bg-thumb);
+  --color-border: var(--color-border);
+  --color-accent: var(--color-accent);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-btn-bg: var(--color-btn-bg);
+  --color-btn-hover: var(--color-btn-hover);
+  --color-active-bg: var(--color-active-bg);
+  --color-accent-bright: var(--color-accent-bright);
+  --color-reset-text: var(--color-reset-text);
+  --color-danger: var(--color-danger);
+  --color-warning: var(--color-warning);
+  --color-status-permission: var(--color-status-permission);
+  --color-status-active: var(--color-status-active);
+  --color-status-success: var(--color-status-success);
+  --color-status-error: var(--color-status-error);
+
+  /* Shadow */
+  --shadow-pixel: var(--shadow-pixel);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    @apply m-0 w-full h-full overflow-hidden font-pixel text-base text-text font-bold;
+    background: var(--color-bg);
+  }
+
+  * {
+    @apply font-pixel;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  /* Panel with standard pixel-art border + shadow */
+  .pixel-panel {
+    @apply bg-bg-dark border border-border rounded-[12px] shadow-pixel;
+  }
+
+  /* Always-on fallback backdrop: the real office layout (matching
+   * Screenshot_v1.1.jpg) is drawn by OfficeCanvas on top of this image, so if
+   * sprite/asset loading ever fails or lags, the frame still shows a fully
+   * furnished office instead of a flat gray box. */
+  .complaint-office-frame {
+    @apply relative mx-auto overflow-hidden border border-border;
+    border-radius: 18px;
+    background: #eef3f8 url('/Screenshot_v1.1.jpg') center / cover no-repeat;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+  }
+
+  /* OfficeCanvas paints an opaque bg-bg div as its root — neutralize it only
+   * inside the complaint frame so the fallback image can show through any
+   * gaps in the rendered canvas. */
+  .complaint-office-frame > div {
+    background: transparent;
+  }
+
+  /* Horizontal carousel for editor items */
+  .carousel {
+    @apply flex gap-8 overflow-x-auto flex-nowrap pb-2;
+  }
+
+  /* Pulsing dot animation (DebugView, ToolOverlay) */
+  .pixel-pulse {
+    animation: pixel-pulse 1.5s ease-in-out infinite;
+  }
+
+  /* Claude-style theme, scoped to the complaint dashboard only (the VS Code
+   * office editor screen keeps its own look — these custom properties are
+   * read by every bg, text, and border utility downstream via @theme inline). */
+  .complaint-theme {
+    --color-bg: #fbfaf7;
+    --color-bg-dark: #ffffff;
+    --color-bg-thumb: #f1ece1;
+    --color-border: #e8e2d4;
+    --color-accent: #cc785c;
+    --color-accent-bright: #b35f43;
+    --color-text: #2d2a26;
+    --color-text-muted: #756e63;
+    --color-btn-bg: #f1ece1;
+    --color-btn-hover: #e8e2d4;
+    --color-active-bg: #f3e2da;
+    --shadow-pixel: 0 6px 20px rgba(61, 53, 46, 0.1);
+  }
+
+  /* Small speech bubble above complaint-office characters (replaces the old
+   * flat rectangle label). Pure CSS so the color tokens stay theme-aware. */
+  .complaint-bubble {
+    @apply relative inline-block whitespace-nowrap rounded-full border border-border bg-bg-dark text-text shadow-pixel;
+    padding: 4px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .complaint-bubble::before,
+  .complaint-bubble::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    transform: translateX(-50%);
+  }
+
+  .complaint-bubble::before {
+    bottom: -7px;
+    border-top: 7px solid var(--color-border);
+  }
+
+  .complaint-bubble::after {
+    bottom: -5px;
+    border-top: 6px solid var(--color-bg-dark);
+  }
+
+  .complaint-bubble--error {
+    @apply border-danger text-danger;
+  }
+
+  .complaint-bubble--error::before {
+    border-top-color: var(--color-danger);
+  }
+}
+
+@keyframes pixel-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
